@@ -1,5 +1,7 @@
 # Fretwise Guitar Studio
 
+[Open the live studio](https://alirezapiddo.github.io/Fretwise/) · [Illustrated learning guide](https://alirezapiddo.github.io/Fretwise/about.html)
+
 An offline-friendly guitar learning app for exploring chord shapes, mapping scales and practicing chord changes. Built with plain HTML, CSS and JavaScript.
 
 ![Chord diagram reading guide](docs/chord-guide.svg)
