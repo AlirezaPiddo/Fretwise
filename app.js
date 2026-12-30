@@ -22,6 +22,7 @@ const FAMILIES=[
 {name:"Twelve-bar blues",degrees:[0,0,0,0,3,3,0,0,4,3,0,4],sevenths:true,roman:"I7 – IV7 – V7",songs:["Sweet Home Chicago — blues standard","Johnny B. Goode — Chuck Berry"],tip:"Each tile represents one bar. Try a relaxed shuffle feel."}
 ];
 let state={page:"Chords",root:0,type:"maj",position:0,query:"",scale:"Major",scaleRoot:0,family:0,progRoot:0,favoriteOnly:false,playing:false,beat:0,tempo:80};
+state.tempo=preferences.practiceBpm;
 let favorites=[];try{favorites=JSON.parse(localStorage.getItem("fretwise-favorites")||"[]")}catch(e){}
 const name=(r,t)=>NOTES[r]+SUF[t];
 const mod=n=>(n+120)%12;
@@ -130,7 +131,7 @@ function board(r,scale){
  let s='<svg class="fretboard" viewBox="0 0 700 215" role="img" aria-label="Scale notes on guitar fretboard"><rect x="26" y="19" width="652" height="165" rx="9" fill="#e1e9db"/>';
  for(let f=0;f<=12;f++){let x=f===0?32:X(f)-24;s+='<line x1="'+x+'" x2="'+x+'" y1="20" y2="182" stroke="#82978b" stroke-width="'+(f===0?4:1.5)+'"/><text x="'+X(f)+'" y="205" font-size="12" text-anchor="middle" fill="#607477">'+f+'</text>'}
  for(let i=0;i<6;i++){s+='<line x1="30" x2="678" y1="'+Y(i)+'" y2="'+Y(i)+'" stroke="#82978b" stroke-width="'+(1+i*.35)+'"/><text x="15" y="'+(Y(i)+4)+'" font-size="12" text-anchor="middle" fill="#52665d">'+["e","B","G","D","A","E"][i]+'</text>';
-  for(let f=0;f<=12;f++){let n=mod(OPEN[5-i]+f);if(tones.includes(n))s+='<circle cx="'+X(f)+'" cy="'+Y(i)+'" r="11" fill="'+(n===r?"#21594d":"#a8c987")+'"/><text x="'+X(f)+'" y="'+(Y(i)+4)+'" text-anchor="middle" font-size="10" fill="'+(n===r?"white":"#203a30")+'">'+NOTES[n]+'</text>'}
+  for(let f=0;f<=12;f++){let n=mod(OPEN[5-i]+f);if(tones.includes(n))s+='<circle cx="'+X(f)+'" cy="'+Y(i)+'" r="11" fill="'+(n===r?"#21594d":"#a8c987")+'"/>'+(preferences.noteLabels?'<text x="'+X(f)+'" y="'+(Y(i)+4)+'" text-anchor="middle" font-size="10" fill="'+(n===r?"white":"#203a30")+'">'+NOTES[n]+'</text>':"")}
  }
  return s+'</svg>';
 }
@@ -156,19 +157,10 @@ function progPage(){
 }
 let timer=null, audioCtx=null;
 function playNotes(midis,spread=true){
- try{
-  audioCtx??=new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();
-  const now=audioCtx.currentTime;
-  midis.forEach((m,i)=>{
-   const t=now+(spread?i*.045:0),osc=audioCtx.createOscillator(),gain=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();
-   osc.type="triangle";osc.frequency.value=440*Math.pow(2,(m-69)/12);filter.type="lowpass";filter.frequency.value=1800;
-   gain.gain.setValueAtTime(.0001,t);gain.gain.exponentialRampToValueAtTime(.075,t+.012);gain.gain.exponentialRampToValueAtTime(.0001,t+1.35);
-   osc.connect(filter);filter.connect(gain);gain.connect(audioCtx.destination);osc.start(t);osc.stop(t+1.4);
-  });
- }catch(e){console.warn("Audio unavailable",e)}
+ return createInstrumentPhrase(midis,{spacing:spread?.045:0,duration:1.35});
 }
 function hear(c,p=0){const a=shapes(c.r,c.t)[p];if(a)playNotes(a.flatMap((f,i)=>f<0?[]:[OPEN[i]+f]))}
-function stop(){if(timer!==null)clearInterval(timer);timer=null;state.playing=false}
+function stop(){if(timer!==null)clearInterval(timer);timer=null;state.playing=false;stopAllInstrumentAudio()}
 function practicePage(){
  const cs=progression(),f=FAMILIES[state.family];
  return hero("04 / PRACTICE ROOM","Practice room","Loop a progression at your own pace and follow the highlighted chord.")+
@@ -178,9 +170,10 @@ function practicePage(){
 }
 function render(){
  stop();
- const pages=[["Chords","▦"],["Scales","♫"],["Progressions","⇄"],["Practice","◷"]];
+ if(typeof stopWorldAudio==="function")stopWorldAudio();
+ const pages=[["Chords","▦"],["Scales","♫"],["World scales","◎"],["Progressions","⇄"],["Practice","◷"],["Settings","⚙"]];
  document.getElementById("nav").innerHTML=pages.map(([p,i])=>'<button class="'+(p===state.page?"active":"")+'" data-action="nav" data-value="'+p+'"><span class="navicon">'+i+'</span>'+p+'</button>').join("");
- document.getElementById("content").innerHTML=state.page==="Chords"?chordPage():state.page==="Scales"?scalesPage():state.page==="Progressions"?progPage():practicePage();
+ document.getElementById("content").innerHTML=state.page==="Chords"?chordPage():state.page==="Scales"?scalesPage():state.page==="World scales"?worldPage():state.page==="Progressions"?progPage():state.page==="Settings"?settingsPage():practicePage();
  if(state.page==="Chords")renderResults();
 }
 function highlight(){

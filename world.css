@@ -1,0 +1,15 @@
+/* World studies use an original geometric illustration and a palette per study. */
+body .sidebar{background:var(--deep)}
+body .mark{color:var(--deep)}
+.world-feature{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(250px,.85fr);gap:24px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;padding:25px;overflow:hidden}
+.world-feature .over{color:var(--green)}.world-feature h2{font:700 clamp(30px,4vw,52px)/1.08 Georgia,serif;letter-spacing:-1.5px;margin:8px 0}
+.world-feature p{line-height:1.55;color:var(--muted);max-width:650px}.source-link{color:var(--green);font-size:13px;text-underline-offset:3px}
+.world-art{width:100%;height:auto;display:block;border-radius:14px}
+.world-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px}
+.world-card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:8px;text-align:left;overflow:hidden;transition:transform .15s,border-color .15s}
+.world-card:hover{transform:translateY(-2px);border-color:var(--green)}.world-card.selected{border:2px solid var(--green);padding:7px}
+.world-card-text{display:block;padding:11px 8px 8px}.world-card-text strong{display:block;font:700 22px Georgia,serif}.world-card-text small{display:block;color:var(--muted);margin-top:4px;font-size:12px}
+.world-chord{display:grid;grid-template-columns:1fr minmax(150px,220px);gap:18px;align-items:center}.world-chord h3{font-size:26px;margin:12px 0}
+.world-feature~.controls{margin-top:18px}
+@media(max-width:700px){.world-feature{grid-template-columns:1fr;padding:18px}.world-feature .world-art{max-height:175px}.world-chord{grid-template-columns:1fr}.world-grid{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
+@media(prefers-reduced-motion:reduce){.world-card{transition:none}.world-card:hover{transform:none}}

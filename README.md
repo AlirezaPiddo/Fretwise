@@ -1,47 +1,69 @@
 # Fretwise Guitar Studio
 
-[Open the live studio](https://alirezapiddo.github.io/Fretwise/) · [Illustrated learning guide](https://alirezapiddo.github.io/Fretwise/about.html)
+**A browser-based guitar learning studio for chords, scales, progressions and ear training.**
 
-An offline-friendly guitar learning app for exploring chord shapes, mapping scales and practicing chord changes. Built with plain HTML, CSS and JavaScript.
+[Open the live studio](https://alirezapiddo.github.io/Fretwise/) · [Illustrated learning guide](https://alirezapiddo.github.io/Fretwise/about.html) · [Source code](https://github.com/AlirezaPiddo/Fretwise)
 
-![Chord diagram reading guide](docs/chord-guide.svg)
+![Fretwise overview showing the three instrument sounds](docs/studio-update.svg)
 
-## Open the app
+## What's new
 
-Open [index.html](index.html) in a modern browser after downloading the repository. No installation or build step is required. Audio starts when you press a playback button.
+- **Three instrument sounds** — choose a simple synth, sampled nylon-string classical guitar, or high-gain electric guitar. Use **Test** beside the Sound selector to audition each one.
+- **World scales** — explore 12 studies covering Japanese, Ryukyuan, Chinese, Arabic, Indian, medieval European, flamenco and Javanese traditions. Each study includes artwork, a fretboard, listening, guitar harmonies and background links.
+- **Settings** — choose a persistent app theme, master volume, mute, scale speed, repeat behavior, practice tempo and fretboard labels.
+- **Scale playback** — listen up to the octave and back to the root. Repeating is enabled by default and can be turned off in Settings.
+
+The sound selection applies throughout the studio, including chord auditions, world-scale playback, drones and practice loops. Guitar modes use recorded CC0 notes, pitch-shifted between sample positions. The electric mode adds saturation, a cabinet-style filter and compression.
 
 ## Explore the studio
 
 ### Chord library
 
-Browse 300 root and chord-type combinations across 12 chromatic roots and 25 chord qualities. Select a position, hear the chord, read the suggested fingering and save favorites locally. Generated shapes are compact voicings in standard E A D G B E tuning.
+![How to read a chord diagram](docs/chord-guide.svg)
+
+Browse 300 root and chord-quality combinations with compact voicings, fingering suggestions, playback and saved favorites. Standard tuning is E A D G B E.
+
+### World scales
+
+![Illustrations for Japanese In, Maqam Rast and Medieval Dorian](docs/world-studies.svg)
+
+Choose a study to explore its pitch map, source notes and optional guitar chord adaptations. Study artwork changes independently of the app theme.
 
 ### Scales and harmony
 
 ![C major fretboard guide](docs/scale-guide.svg)
 
-Select a root and scale to see its notes across the first 12 frets. Seven-note scales include harmonized triads. Compatible chord colors are also listed.
+Map scales across the fretboard and explore compatible chords. World studies include approximate microtonal bends where appropriate. Guitar harmonizations are optional adaptations, and traditional tuning and melodic practice can vary.
 
-### Progression studio and practice
+### Progressions and practice
 
 ![Four-chord practice guide](docs/progression-guide.svg)
 
-Transpose seven progression patterns, explore related song recommendations and open the practice room. Set the tempo and start the loop to follow the highlighted bars. Song suggestions describe similar harmonic patterns and may differ from recordings in key, voicing or arrangement.
+Transpose seven patterns, explore related song suggestions and practice with a timed, highlighted chord loop. Song suggestions describe similar harmonic ideas and may differ from recordings in key or arrangement.
 
-## Project files
+## Run locally
 
-- `index.html` — app entry point
-- `style.css` — responsive styling
-- `app.js` — chord generation, scale maps, practice controls and Web Audio playback
-- `about.html` — illustrated introduction and learning guide
-- `docs/` — original SVG teaching illustrations
+Install Node.js, then run from the project folder.
 
-## Development
+```sh
+npm start
+```
 
-Edit the three app files and reload the page. For a local web server, run `python -m http.server 8000` from the repository folder and visit `http://localhost:8000`.
+Open `http://127.0.0.1:8000/`. No dependency installation is needed. The app also runs on GitHub Pages.
 
-For a public website, GitHub Pages can serve the repository's `main` branch from its root directory.
+Serve the files over HTTP to load the guitar recordings. Opening `index.html` directly may block sample loading. If recordings cannot load, the app displays a notice and falls back to synth.
 
-## Notes
+Run the regression tests with `npm test`.
 
-The app uses synthesized chord tones for ear training. Fingering suggestions are starting points and may need adjustment to fit your hand. Favorites are saved in the browser's local storage.
+## Sound credits
+
+The acoustic and electric recordings are from FreePats under CC0 1.0. See [sample sources and licenses](assets/guitar/README.md) for credits, pinned revisions and the sample download script. No GarageBand recordings are bundled.
+
+## Project layout
+
+- `index.html`, `app.js`, `style.css` — studio interface and core learning tools
+- `world.js`, `world.css` — world-scale studies
+- `instruments.js`, `instruments.css`, `assets/guitar/` — sample playback and instrument banks
+- `settings.js`, `settings.css` — persistent preferences
+- `about.html`, `docs/` — illustrated guides
+- `tools/`, `tests/` — local server, sample restoration and regression tests

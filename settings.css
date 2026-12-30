@@ -1,0 +1,20 @@
+/* App-wide appearance is controlled only by Settings. */
+body[data-app-theme="midnight"]{--ink:#e5ebed;--muted:#acbbc2;--paper:#151e25;--card:#202c35;--line:#374650;--accent:#bce78a;--deep:#172a30;--green:#89c8b5;color-scheme:dark}
+body[data-app-theme="paper"]{--ink:#362b25;--muted:#6e6052;--paper:#f4ead8;--card:#fff8ec;--line:#ddcdb6;--accent:#e9bc78;--deep:#50382d;--green:#835338;color-scheme:light}
+body[data-app-theme="studio"]{color-scheme:light}
+body[data-app-theme="midnight"] select,body[data-app-theme="midnight"] input:not([type="range"]):not([type="checkbox"]){background:#18242c;color:var(--ink);border-color:var(--line)}
+body[data-app-theme="midnight"] .badge,body[data-app-theme="midnight"] .notechip{background:#34483e;color:#dbefd0}
+body[data-app-theme="midnight"] .step.current{background:#293c36}
+body[data-app-theme="midnight"] nav button.active,body[data-app-theme="midnight"] .btn.lime{color:#172a30}
+.settings-section{max-width:760px;display:flex;flex-direction:column;gap:16px}
+.settings-section h2{margin:0;font-size:23px;letter-spacing:-.7px}
+.setting-field,.setting-check{display:flex;flex-direction:column;gap:8px}
+.setting-field strong,.setting-check strong{font-size:15px}
+.setting-field select,.setting-field input[type="number"]{max-width:360px}
+.setting-field input[type="range"]{padding:0;max-width:480px;accent-color:var(--green);cursor:pointer}
+.setting-field output{font-size:13px;color:var(--muted);margin-left:8px}
+.setting-check{flex-direction:row;align-items:flex-start;gap:11px;cursor:pointer}
+.setting-check input{width:18px;height:18px;accent-color:var(--green);margin:1px 0 0;flex:none}
+.setting-check small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
+.reduce-motion *, .reduce-motion *::before,.reduce-motion *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+#worldPlaybackStatus{min-height:1.5em}
