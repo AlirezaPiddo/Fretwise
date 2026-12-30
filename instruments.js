@@ -13,7 +13,9 @@ function nearestSample(mode,midi){
 function loadGuitarSample(ctx,mode,midi){
  const key=mode+"/"+midi;
  if(!sampleCache.has(key)){
-  const promise=fetch("assets/guitar/"+key+".flac").then(r=>{
+  const previewHost=typeof location!=="undefined"&&location.hostname==="htmlpreview.github.io";
+  const base=previewHost?"https://cdn.jsdelivr.net/gh/AlirezaPiddo/Fretwise@main/":"";
+  const promise=fetch(base+"assets/guitar/"+key+".flac").then(r=>{
    if(!r.ok)throw Error("Sample unavailable: "+key);return r.arrayBuffer();
   }).then(bytes=>ctx.decodeAudioData(bytes));
   sampleCache.set(key,promise);
