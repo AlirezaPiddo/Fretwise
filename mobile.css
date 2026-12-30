@@ -1,0 +1,57 @@
+/* Touch layouts for phones and small tablets. */
+@media (max-width: 700px) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { overflow-wrap: anywhere; }
+  .shell { display: block; min-height: 100dvh; }
+  .sidebar { position: static; height: auto; padding: 12px max(12px, env(safe-area-inset-left)); }
+  .brand { margin: 0 0 12px; font-size: 23px; gap: 9px; }
+  .brand small { font-size: 9px; }
+  .mark { width: 34px; height: 34px; border-radius: 9px; }
+  .navlabel, .sidefoot { display: none; }
+  #nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; overflow: visible; }
+  #nav button { width: 100%; min-width: 0; min-height: 44px; margin: 0; padding: 6px 3px; gap: 4px; justify-content: center; text-align: center; font-size: 12px; white-space: normal; }
+  #nav .navicon { width: auto; font-size: 16px; flex: none; }
+  main { width: 100%; padding: 0 12px max(24px, env(safe-area-inset-bottom)); }
+  main header { min-height: 0; height: auto; padding: 12px 0; display: flex; flex-wrap: wrap; gap: 9px; }
+  .eyebrow { font-size: 10px; letter-spacing: 1.2px; }
+  .header-tools { width: 100%; gap: 8px; }
+  .sound-picker { flex: 1; min-width: 0; gap: 6px; }
+  .sound-picker select { min-width: 0; max-width: none; width: 100%; flex: 1; font-size: 16px; padding: 8px; }
+  .guide-link { display: inline; padding: 10px 2px; }
+  .hero { padding: 20px 0 12px; gap: 8px; }
+  .hero h1 { font-size: clamp(32px, 9vw, 46px); letter-spacing: -1.6px; }
+  .hero p, .desc { font-size: 15px; }
+  .controls { padding: 12px; gap: 10px; margin: 10px 0 14px; }
+  .controls .field { flex: 1 1 130px; min-width: 0; }
+  select, input:not([type="checkbox"]):not([type="range"]) { font-size: 16px; min-height: 44px; }
+  button.btn, .pill, .sound-test { min-height: 44px; }
+  .btn, .pill { padding: 9px 12px; }
+  .feature, .world-feature, .world-chord { grid-template-columns: minmax(0,1fr); gap: 12px; padding: 15px; border-radius: 15px; }
+  .feature h2 { font-size: 34px; }
+  .feature .diagram { height: 190px; max-width: 270px; margin: auto; }
+  .world-feature .world-art { max-height: 150px; object-fit: contain; }
+  .grid, .practicegrid { grid-template-columns: minmax(0,1fr); gap: 10px; }
+  .world-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; }
+  .world-card { padding: 5px; border-radius: 12px; }
+  .world-card.selected { padding: 4px; }
+  .world-card-text { padding: 7px 3px; }
+  .world-card-text strong { font-size: 17px; }
+  .world-card-text small { font-size: 11px; }
+  .card, .wide { padding: 13px; }
+  .card .diagram { height: 185px; }
+  .row, .cardtop, .sectionhead { flex-wrap: wrap; }
+  .sectionhead { margin: 18px 0 9px; }
+  .sectionhead h2 { font-size: 20px; }
+  .scroll { max-width: 100%; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .scroll .fretboard { min-width: 570px; }
+  .scroll:after { content: "Swipe to see the full fretboard →"; display: block; position: sticky; left: 0; width: max-content; font-size: 11px; color: var(--muted); padding: 5px 0; }
+  .actionline { gap: 6px; }
+  .setting-field select, .setting-field input[type="number"] { max-width: none; }
+  article h1 { font-size: clamp(34px, 9vw, 52px); letter-spacing: -1.5px; }
+  article section { margin: 24px 0; }
+}
+@media (max-width: 360px) {
+  #nav .navicon { display: none; }
+  .sound-picker { flex-basis: 100%; }
+  .world-grid { grid-template-columns: minmax(0,1fr); }
+}
