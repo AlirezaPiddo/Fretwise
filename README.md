@@ -2,9 +2,9 @@
 
 **A browser-based guitar learning studio for chords, scales, progressions and ear training.**
 
-[Open the studio in your browser](https://htmlpreview.github.io/?https://github.com/AlirezaPiddo/Fretwise/blob/main/index.html) · [Illustrated learning guide](https://htmlpreview.github.io/?https://github.com/AlirezaPiddo/Fretwise/blob/main/about.html) · [Source code](https://github.com/AlirezaPiddo/Fretwise)
+[Open the live studio](https://alirezapiddo.github.io/Fretwise/) · [Illustrated learning guide](https://alirezapiddo.github.io/Fretwise/about.html) · [Source code](https://github.com/AlirezaPiddo/Fretwise)
 
-The browser preview uses the current GitHub `main` branch through the third-party HTML Preview service. No download is needed. Guitar recordings are loaded from jsDelivr. The [GitHub Pages site](https://alirezapiddo.github.io/Fretwise/) may still show an older deployment until its publishing settings and workflow are working.
+Published on GitHub Pages. The deployment workflow runs on updates to `main`.
 
 ![Fretwise overview showing the three instrument sounds](docs/studio-update.svg)
 
