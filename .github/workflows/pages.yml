@@ -1,0 +1,42 @@
+name: Deploy Fretwise to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out studio
+        uses: actions/checkout@v6
+      - name: Test playback
+        run: node --test tests/playback.test.cjs
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Prepare static studio
+        run: |
+          mkdir _site
+          cp *.html *.css *.js _site/
+          cp -R assets docs _site/
+      - name: Upload studio
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy studio
+        id: deployment
+        uses: actions/deploy-pages@v4
