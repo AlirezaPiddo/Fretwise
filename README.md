@@ -1,6 +1,6 @@
 # Fretwise Guitar Studio
 
-**A browser-based guitar learning studio for chords, scales, progressions and ear training.**
+**A browser-based guitar learning studio for chords, scales, progressions, tuning and ear training.**
 
 [Open the live studio](https://alirezapiddo.github.io/Fretwise/) · [Illustrated learning guide](https://alirezapiddo.github.io/Fretwise/about.html) · [Source code](https://github.com/AlirezaPiddo/Fretwise)
 
@@ -10,6 +10,8 @@ Published on GitHub Pages. The deployment workflow runs on updates to `main`.
 
 ## What's new
 
+- **Guitar tuner** — use the microphone for live pitch and cents feedback, or play string reference tones. Choose Standard, Drop D, D Standard, Open G or Drop C, and adjust A4 calibration. Microphone audio stays on the device.
+
 - **Three instrument sounds** — choose a simple synth, sampled nylon-string classical guitar, or high-gain electric guitar. Use **Test** beside the Sound selector to audition each one.
 - **World scales** — explore 12 studies covering Japanese, Ryukyuan, Chinese, Arabic, Indian, medieval European, flamenco and Javanese traditions. Each study includes artwork, a fretboard, listening, guitar harmonies and background links.
 - **Settings** — choose a persistent app theme, master volume, mute, scale speed, repeat behavior, practice tempo and fretboard labels.
@@ -18,6 +20,10 @@ Published on GitHub Pages. The deployment workflow runs on updates to `main`.
 The sound selection applies throughout the studio, including chord auditions, world-scale playback, drones and practice loops. Guitar modes use recorded CC0 notes, pitch-shifted between sample positions. The electric mode adds saturation, a cabinet-style filter and compression.
 
 ## Explore the studio
+
+### Guitar tuner
+
+Open **Tuner**, choose a tuning, then select **Start microphone** and allow access. Pluck one string at a time. Automatic mode picks the nearest target string, or you can select a string manually. Reference tones work without microphone access. Microphone input requires HTTPS or localhost and stops when you leave the tuner.
 
 ### Chord library
 
