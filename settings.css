@@ -18,3 +18,9 @@ body[data-app-theme="midnight"] nav button.active,body[data-app-theme="midnight"
 .setting-check small{display:block;color:var(--muted);font-size:13px;line-height:1.5;margin-top:3px}
 .reduce-motion *, .reduce-motion *::before,.reduce-motion *::after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
 #worldPlaybackStatus{min-height:1.5em}
+.creator-profile{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.creator-avatar{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--deep);color:#fff;font-weight:750;letter-spacing:1px}
+.creator-profile strong{font-size:18px}
+.creator-profile p{margin:3px 0 6px}
+.creator-link{color:var(--green);font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.creator-link:focus-visible{outline:2px solid var(--green);outline-offset:4px}
