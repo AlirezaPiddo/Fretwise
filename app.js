@@ -169,11 +169,12 @@ function practicePage(){
  '<div class="panel wide"><h2>Practice guide</h2><ol class="desc"><li>Place your fingers just behind each fret.</li><li>Pick each string slowly and check that it rings clearly.</li><li>Start the loop and change chords on the first beat of each bar.</li><li>Increase the tempo when the changes feel comfortable.</li></ol></div>';
 }
 function render(){
+ if(state.page!=="Tuner"&&typeof stopTuner==="function")stopTuner();
  stop();
  if(typeof stopWorldAudio==="function")stopWorldAudio();
- const pages=[["Chords","▦"],["Scales","♫"],["World scales","◎"],["Progressions","⇄"],["Practice","◷"],["Settings","⚙"]];
+ const pages=[["Chords","▦"],["Scales","♫"],["World scales","◎"],["Progressions","⇄"],["Practice","◷"],["Tuner","♮"],["Settings","⚙"]];
  document.getElementById("nav").innerHTML=pages.map(([p,i])=>'<button class="'+(p===state.page?"active":"")+'" data-action="nav" data-value="'+p+'"><span class="navicon">'+i+'</span>'+p+'</button>').join("");
- document.getElementById("content").innerHTML=state.page==="Chords"?chordPage():state.page==="Scales"?scalesPage():state.page==="World scales"?worldPage():state.page==="Progressions"?progPage():state.page==="Settings"?settingsPage():practicePage();
+ document.getElementById("content").innerHTML=state.page==="Chords"?chordPage():state.page==="Scales"?scalesPage():state.page==="World scales"?worldPage():state.page==="Progressions"?progPage():state.page==="Settings"?settingsPage():state.page==="Tuner"?tunerPage():practicePage();
  if(state.page==="Chords")renderResults();
 }
 function highlight(){
