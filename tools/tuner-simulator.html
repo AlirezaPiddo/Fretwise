@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fretwise local tuner simulator</title>
+<style>
+ body{font:15px system-ui,sans-serif;margin:20px;background:#e9eeea;color:#172a2c}
+ .controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:12px 0}
+ button,select,input{font:inherit;padding:8px}
+ iframe{display:block;width:min(390px,100%);height:800px;border:2px solid #607477;border-radius:12px;background:white}
+</style>
+<h1>Local tuner simulator</h1>
+<p>Inject a synthetic pluck into the embedded mobile-sized studio. No microphone is used.</p>
+<div class="controls">
+ <button id="enable">Enable simulator</button>
+ <label>Note <select id="note"></select></label>
+ <label>Detuning <input id="cents" type="number" min="-100" max="100" value="-25"> cents</label>
+ <button id="pluck" disabled>Pluck</button>
+</div>
+<iframe id="studio" title="Mobile-sized Fretwise studio" src="../index.html"></iframe>
+<script src="../tuner-core.js"></script>
+<script>
+const frame=document.getElementById("studio"),note=document.getElementById("note");
+let ctx=null,bus=null;
+for(const midi of [36,37,38,39,40,43,45,48,50,55,59,64]){
+ const option=document.createElement("option");option.value=midi;option.textContent=FretwiseTunerCore.noteName(midi);note.append(option);
+}
+note.value="40";
+function attach(){
+ const devices=frame.contentWindow.navigator.mediaDevices;
+ if(devices)Object.defineProperty(devices,"getUserMedia",{configurable:true,value:async()=>{
+  if(!bus)throw Error("Enable the simulator first");
+  return bus.stream.clone();
+ }});
+}
+frame.addEventListener("load",attach);
+document.getElementById("enable").onclick=async()=>{
+ ctx=new AudioContext();bus=ctx.createMediaStreamDestination();await ctx.resume();attach();
+ document.getElementById("pluck").disabled=false;document.getElementById("enable").disabled=true;
+};
+document.getElementById("pluck").onclick=()=>{
+ const hz=FretwiseTunerCore.frequency(Number(note.value))*Math.pow(2,Number(document.getElementById("cents").value)/1200);
+ const now=ctx.currentTime,g=ctx.createGain();g.gain.setValueAtTime(0,now);
+ g.gain.linearRampToValueAtTime(.35,now+.008);g.gain.exponentialRampToValueAtTime(.0001,now+3);
+ g.connect(bus);
+ [1,2,3,4].forEach((h,i)=>{
+  const o=ctx.createOscillator(),v=ctx.createGain();o.frequency.value=hz*h;v.gain.value=[1,.45,.2,.08][i];
+  o.connect(v);v.connect(g);o.start(now);o.stop(now+3.01);
+  o.onended=()=>{o.disconnect();v.disconnect();if(i===0)g.disconnect()};
+ });
+};
+</script>
+</html>

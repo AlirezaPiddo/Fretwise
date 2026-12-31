@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>Fretwise tuner benchmark</title>
+<h1>Local tuner benchmark</h1>
+<p>Decodes bundled guitar samples without playing or recording audio.</p>
+<pre id="results">Running…</pre>
+<script src="../tuner-core.js"></script>
+<script>
+(async()=>{
+ const t=FretwiseTunerCore,lines=[],ctx=new OfflineAudioContext(1,4096,48000);
+ for(const [mode,notes] of Object.entries({
+  acoustic:[40,43,45,48,55,60,64,72],
+  electric:[40,48,55,59,64,72,80,85]
+ })){
+  for(const midi of notes){
+   try{
+    const response=await fetch("../assets/guitar/"+mode+"/"+midi+".flac");
+    if(!response.ok)throw Error(response.status);
+    const buffer=await ctx.decodeAudioData(await response.arrayBuffer());
+    const data=buffer.getChannelData(0),rate=buffer.sampleRate;
+    const readings=[];
+    for(const sec of [.06,.15,.3,.6,1,1.5]){
+     const start=Math.floor(sec*rate);
+     if(start+4096>data.length)continue;
+     const p=t.detectPitch(data.slice(start,start+4096),rate);
+     readings.push(p?Math.round(t.centsFrom(p.hz,midi)):"—");
+    }
+    lines.push(mode+" "+midi+" "+t.noteName(midi)+": "+readings.join(", ")+" cents");
+   }catch(e){lines.push(mode+" "+midi+": "+e.message)}
+   document.getElementById("results").textContent=lines.join("\n");
+  }
+ }
+ document.getElementById("results").textContent=lines.join("\n")+"\nComplete";
+})().catch(e=>document.getElementById("results").textContent=e.message);
+</script></html>

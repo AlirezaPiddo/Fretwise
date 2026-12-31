@@ -1,26 +1,41 @@
 .tuner-controls .field{min-width:130px}
 .tuner-meter{max-width:850px}
-.tuner-readout{display:flex;align-items:baseline;gap:15px;margin:10px 0 16px}
+.tuner-readout{display:flex;align-items:baseline;gap:15px;margin:10px 0 8px}
 .tuner-readout strong{font-size:clamp(48px,9vw,82px);letter-spacing:-3px;line-height:1;color:var(--green)}
 .tuner-readout span{color:var(--muted);font-size:15px}
-.tuner-scale{position:relative;height:62px;border-radius:12px;background:linear-gradient(90deg,#a54f45 0%,#d5a753 38%,#56a86c 48%,#56a86c 52%,#d5a753 62%,#a54f45 100%);overflow:hidden;border:1px solid var(--line)}
-.tuner-ticks{position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),rgba(0,0,0,.3) calc(10% - 1px),rgba(0,0,0,.3) 10%)}
-.tuner-needle{position:absolute;top:4px;bottom:4px;left:50%;width:4px;transform:translateX(-50%);background:#fff;border-radius:4px;box-shadow:0 0 0 1px #243532,0 1px 4px #333;transition:left .12s linear}
+.tuner-gauge{padding-top:25px}
+.tuner-scale{position:relative;height:62px;border-radius:12px;background:linear-gradient(90deg,#a54f45 0%,#d5a753 38%,#56a86c 48%,#56a86c 52%,#d5a753 62%,#a54f45 100%);border:1px solid var(--line)}
+.tuner-ticks{position:absolute;inset:0;border-radius:inherit;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(10% - 1px),rgba(0,0,0,.3) calc(10% - 1px),rgba(0,0,0,.3) 10%)}
+.tuner-scale::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid rgba(255,255,255,.85);pointer-events:none}
+.tuner-needle{position:absolute;z-index:1;top:0;bottom:0;left:50%;width:3px;transform:translateX(-50%);background:#172a2c;border-radius:3px;box-shadow:0 0 0 1px #fff;pointer-events:none}
+.tuner-needle::before{content:"";position:absolute;top:-17px;left:50%;transform:translateX(-50%);border-left:9px solid transparent;border-right:9px solid transparent;border-top:13px solid #172a2c;filter:drop-shadow(0 1px 1px #fff)}
 .tuner-needle[hidden]{display:none}
 .tuner-labels{display:flex;justify-content:space-between;color:var(--muted);font-size:12px;margin:5px 0 12px}
+.tuner-heard{display:flex;flex-wrap:wrap;align-items:center;gap:5px 12px;color:var(--muted);font-size:14px}
+#tunerPitchState:not(:empty){font-size:12px;border:1px solid var(--line);border-radius:20px;padding:3px 8px}
 .tuner-reading{font-weight:700;min-height:1.5em}.tuner-reading.in-tune{color:var(--green)}
+.tuner-confirm{display:flex;align-items:center;gap:10px;margin:0 0 16px;flex-wrap:wrap}
+.tuner-confirm-track{width:120px;height:8px;background:var(--line);border-radius:20px;overflow:hidden}
+.tuner-confirm-track span{display:block;height:100%;width:var(--tune-progress,0%);background:#41b86c;border-radius:inherit;transition:width .12s linear}
+.tuner-confirm-track.complete span{background:#249b50}
+#tunerConfirmText{font-size:12px;color:var(--muted)}
+#tunerConfirmText.complete{color:var(--green);font-weight:750}
+.reduce-motion .tuner-confirm-track span{transition:none}
+@media(prefers-reduced-motion:reduce){.tuner-confirm-track span{transition:none}}
 .tuner-strings{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px;margin-top:15px}
-.tuner-string{display:flex;flex-direction:column;align-items:center;gap:3px;padding:12px 5px}
-.tuner-string span,.tuner-string small{color:var(--muted);font-size:12px}
-.tuner-string strong{font-size:24px}
+.tuner-string{display:flex;flex-direction:column;align-items:stretch;gap:5px;padding:6px;border:1px solid var(--line);border-radius:12px}
+.tuner-string.selected{border:2px solid var(--green);padding:5px}
+.tuner-string-select{display:flex;flex-direction:column;align-items:center;gap:3px;border:0;background:transparent;padding:7px 2px;min-height:52px;border-radius:8px}
+.tuner-string-select[aria-pressed="true"]{background:var(--deep);color:#fff}
+.tuner-string-select span{font-size:12px}.tuner-string-select strong{font-size:24px}
+.tuner-tone{padding:6px 3px;font-size:12px;min-height:34px}
 #tunerStatus{min-height:1.5em}
 @media(max-width:700px){
  .sidebar #nav{grid-template-columns:repeat(4,minmax(0,1fr))}
  .sidebar #nav button{font-size:11px;gap:3px}
  .tuner-controls .field{min-width:0}
  .tuner-strings{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
- .tuner-string{min-height:72px}
+ .tuner-string-select,.tuner-tone{min-height:44px}
  .tuner-scale{height:50px}
 }
 @media(max-width:360px){.sidebar #nav .navicon{display:none}}
-@media(prefers-reduced-motion:reduce){.tuner-needle{transition:none}}
